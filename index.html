@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kyrix Tech</title>
+
+<style>
+:root{
+  --bg:#0a0a12;
+  --bg2:#111125;
+  --fg:#e8e8ff;
+  --muted:#8a8aad;
+  --neon:#00f5ff;
+  --neon2:#ff2bd6;
+  --card:#13131f;
+  --border:#23233a;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box;}
+
+html,body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:'Segoe UI',system-ui,sans-serif;
+  overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+a{color:inherit;}
+
+.view{display:none;}
+.view.active{display:block;}
+
+/* LOADER */
+
+#loader{
+  position:fixed;
+  inset:0;
+  background:var(--bg);
+  z-index:999;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  transition:opacity .6s ease,visibility .6s ease;
+}
+
+#loader.hide{
+  opacity:0;
+  visibility:hidden;
+}
+
+.loader-logo{
+  font-size:2.2rem;
+  font-weight:800;
+  letter-spacing:2px;
+  color:var(--neon);
+  text-shadow:0 0 20px var(--neon);
+  margin-bottom:18px;
+}
+
+.loader-bar{
+  width:220px;
+  height:4px;
+  background:var(--border);
+  border-radius:4px;
+  overflow:hidden;
+}
+
+.loader-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--neon),var(--neon2));
+  animation:fillbar 1.4s ease forwards;
+}
+
+@keyframes fillbar{
+  to{width:100%;}
+}
+
+/* CURSOR */
+
+#cursor-glow{
+  position:fixed;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--neon) 0%,transparent 70%);
+  pointer-events:none;
+  z-index:500;
+  transform:translate(-50%,-50%);
+  transition:transform .08s linear;
+  mix-blend-mode:screen;
+}
+
+#particles{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+
+/* HOME VIEW */
+
+#view-home header{
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:40px 6vw;
+}
+
+.tagline{
+  color:var(--muted);
+  letter-spacing:3px;
+  font-size:.8rem;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+
+#greeting{
+  color:var(--neon2);
+  font-size:.95rem;
+  margin-bottom:10px;
+  letter-spacing:1px;
+}
+
+h1{
+  font-size:clamp(2.2rem,6vw,4rem);
+  margin:0 0 8px;
+}
+
+h1 span{
+  color:var(--neon);
+  text-shadow:0 0 18px var(--neon);
+}
+
+#typed{
+  font-size:clamp(1rem,3vw,1.4rem);
+  color:var(--muted);
+  min-height:1.6em;
+}
+
+#typed::after{
+  content:'|';
+  animation:blink 1s step-end infinite;
+  color:var(--neon);
+}
+
+@keyframes blink{
+  50%{opacity:0;}
+}
+
+.cta{
+  margin-top:30px;
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.btn{
+  padding:12px 26px;
+  border-radius:30px;
+  border:1px solid var(--neon);
+  background:transparent;
+  color:var(--neon);
+  text-decoration:none;
+  font-weight:600;
+  transition:all .25s ease;
+  cursor:pointer;
+}
+
+.btn:hover{
+  background:var(--neon);
+  color:#000;
+  box-shadow:0 0 25px var(--neon);
+  transform:translateY(-2px);
+}
+
+.btn.alt{
+  border-color:var(--neon2);
+  color:var(--neon2);
+}
+
+.btn.alt:hover{
+  background:var(--neon2);
+  color:#000;
+  box-shadow:0 0 25px var(--neon2);
+}
+
+.btn.ghost{
+  border-color:var(--muted);
+  color:var(--muted);
+}
+
+.btn.ghost:hover{
+  background:var(--muted);
+  color:#000;
+  box-shadow:0 0 25px var(--muted);
+}
+
+.tap-hint{
+  margin-top:34px;
+  font-size:.8rem;
+  color:var(--muted);
+  letter-spacing:1px;
+  animation:fadeInUp .8s ease .65s both,
+            floatText 3s ease-in-out infinite 1.2s;
+}
+
+@keyframes fadeInUp{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes floatText{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+
+@keyframes glowPulse{
+  0%,100%{text-shadow:0 0 18px var(--neon);}
+  50%{text-shadow:0 0 34px var(--neon),0 0 12px var(--neon2);}
+}
+
+.tagline{
+  animation:fadeInUp .8s ease both,
+            floatText 3.2s ease-in-out infinite .8s;
+}
+
+#greeting{
+  animation:fadeInUp .8s ease .1s both,
+            floatText 3.6s ease-in-out infinite 1s;
+}
+
+h1{animation:fadeInUp .9s ease .2s both;}
+
+h1 span{
+  animation:glowPulse 2.5s ease-in-out infinite;
+  display:inline-block;
+}
+
+#typed{animation:fadeInUp .8s ease .35s both;}
+.cta{animation:fadeInUp .8s ease .5s both;}
+
+/* FLOATING CODE ICONS */
+
+.floaters{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.float-icon{
+  position:absolute;
+  font-family:'Courier New',monospace;
+  font-weight:700;
+  font-size:clamp(.85rem,2.2vw,1.5rem);
+  padding:6px 12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:rgba(19,19,31,.5);
+  opacity:.4;
+  white-space:nowrap;
+  will-change:transform;
+  animation:floatAcross 40s ease-in-out infinite alternate;
+}
+
+@keyframes floatAcross{
+  0%{
+    transform:translate3d(0,0,0) rotate(0deg);
+  }
+  25%{
+    transform:translate3d(12vw,-7vh,0) rotate(5deg);
+  }
+  50%{
+    transform:translate3d(-5vw,10vh,0) rotate(-4deg);
+  }
+  75%{
+    transform:translate3d(-14vw,-4vh,0) rotate(4deg);
+  }
+  100%{
+    transform:translate3d(0,0,0) rotate(0deg);
+  }
+}
+
+#view-home .float-icon{
+  animation-name:floatAcross;
+  animation-duration:40s;
+  animation-timing-function:ease-in-out;
+  animation-iteration-count:infinite;
+  animation-direction:alternate;
+}
+
+#view-home .float-icon:nth-child(3n){
+  animation-duration:46s;
+}
+
+#view-home .float-icon:nth-child(3n + 1){
+  animation-duration:52s;
+}
+
+#view-home .float-icon:nth-child(3n + 2){
+  animation-duration:43s;
+}
+
+/* WORK VIEW */
+
+#view-work{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+
+#view-work nav,
+#view-work section,
+#view-work footer{
+  position:relative;
+  z-index:2;
+}
+
+#view-work .floaters{z-index:0;}
+
+#view-work .float-icon{
+  opacity:.62;
+  background:rgba(19,19,31,.72);
+  box-shadow:0 0 18px rgba(0,245,255,.08);
+  animation-name:floatAcross;
+  animation-duration:44s;
+  animation-timing-function:ease-in-out;
+  animation-iteration-count:infinite;
+  animation-direction:alternate;
+}
+
+#view-work .float-icon:nth-child(3n){
+  animation-duration:48s;
+}
+
+#view-work .float-icon:nth-child(3n + 1){
+  animation-duration:54s;
+}
+
+#view-work .float-icon:nth-child(3n + 2){
+  animation-duration:42s;
+}
+
+#view-work .float-icon:nth-child(even){
+  animation-direction:alternate-reverse;
+}
+
+/* NAVIGATION */
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 6vw;
+  position:sticky;
+  top:0;
+  backdrop-filter:blur(8px);
+  background:rgba(10,10,18,.6);
+  z-index:50;
+  border-bottom:1px solid var(--border);
+}
+
+.logo{
+  font-weight:800;
+  letter-spacing:1px;
+  color:var(--neon);
+  text-decoration:none;
+  cursor:pointer;
+}
+
+nav a.navlink{
+  margin-left:22px;
+  text-decoration:none;
+  color:var(--muted);
+  font-size:.95rem;
+  transition:color .2s;
+  cursor:pointer;
+}
+
+nav a.navlink:hover{color:var(--neon);}
+
+/* SECTIONS */
+
+section{
+  padding:70px 6vw;
+  max-width:1100px;
+  margin:0 auto;
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+h2{
+  font-size:clamp(1.6rem,4vw,2.2rem);
+  margin-bottom:30px;
+  border-left:4px solid var(--neon);
+  padding-left:14px;
+}
+
+/* CARDS */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:22px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:26px;
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  border-color:var(--neon);
+  box-shadow:0 10px 30px rgba(0,245,255,.15);
+}
+
+.card h3{
+  margin:0 0 10px;
+  color:var(--neon);
+}
+
+.card p{
+  color:var(--muted);
+  font-size:.92rem;
+  line-height:1.5;
+  margin:0;
+}
+
+.card .icon{
+  font-size:1.8rem;
+  margin-bottom:10px;
+}
+
+/* PROJECTS */
+
+.proj{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  text-decoration:none;
+  display:block;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+
+.proj:hover{
+  transform:scale(1.02);
+  box-shadow:0 10px 30px rgba(255,43,214,.2);
+}
+
+.proj .thumb{
+  height:140px;
+  background:linear-gradient(135deg,var(--neon),var(--neon2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2.4rem;
+}
+
+.proj .info{padding:18px;}
+
+.proj h3{
+  margin:0 0 6px;
+  color:var(--fg);
+}
+
+.proj p{
+  color:var(--muted);
+  font-size:.88rem;
+  margin:0;
+}
+
+.tag{
+  display:inline-block;
+  font-size:.7rem;
+  background:var(--bg2);
+  color:var(--neon);
+  padding:3px 10px;
+  border-radius:20px;
+  margin-top:10px;
+}
+
+.visit{
+  display:inline-block;
+  margin-top:12px;
+  font-size:.78rem;
+  color:var(--neon2);
+  font-weight:600;
+}
+
+/* CONTACT */
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+
+.contact-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  transition:all .25s;
+}
+
+.contact-card:hover{
+  border-color:var(--neon2);
+  transform:translateX(6px);
+}
+
+.contact-card .ic{font-size:1.6rem;}
+
+.contact-card small{
+  color:var(--muted);
+  display:block;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  font-size:.85rem;
+  border-top:1px solid var(--border);
+}
+
+/* WHATSAPP */
+
+#wa-float{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  z-index:200;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:#25D366;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  box-shadow:0 0 0 0 rgba(37,211,102,.6);
+  animation:pulse 2.2s infinite;
+  text-decoration:none;
+  color:#fff;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(37,211,102,.6);}
+  70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}
+  100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+  nav{
+    padding:16px 4vw;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  nav a.navlink{
+    margin-left:10px;
+    font-size:.8rem;
+  }
+
+  .float-icon{
+    font-size:.8rem;
+    padding:5px 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+  <div class="loader-logo">KYRIX<span style="color:#ff2bd6">TECH</span></div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<div id="cursor-glow"></div>
+<canvas id="particles"></canvas>
+
+<!-- HOME VIEW -->
+
+<div id="view-home" class="view">
+  <header>
+
+    <div class="floaters" aria-hidden="true">
+
+      <span class="float-icon" style="top:10%;left:8%;color:#e34c26;animation-delay:-3s;">&lt;/&gt; HTML</span>
+      <span class="float-icon" style="top:68%;left:10%;color:#264de4;animation-delay:-4s;">🎨 CSS</span>
+      <span class="float-icon" style="top:18%;left:78%;color:#f0db4f;animation-delay:-7s;">JS</span>
+      <span class="float-icon" style="top:42%;left:4%;color:var(--neon);animation-delay:-2s;">{ }</span>
+      <span class="float-icon" style="top:48%;left:88%;color:var(--neon2);animation-delay:-6s;">&lt;/&gt;</span>
+
+      <span class="float-icon" style="top:25%;left:25%;color:#e34c26;animation-delay:-8s;">&lt;div&gt;</span>
+      <span class="float-icon" style="top:80%;left:30%;color:#f0db4f;animation-delay:-12s;">const JS</span>
+      <span class="float-icon" style="top:35%;left:70%;color:#264de4;animation-delay:-5s;">.css</span>
+      <span class="float-icon" style="top:55%;left:55%;color:var(--neon);animation-delay:-17s;">{ code }</span>
+      <span class="float-icon" style="top:12%;left:48%;color:var(--neon2);animation-delay:-10s;">function()</span>
+      <span class="float-icon" style="top:88%;left:75%;color:#e34c26;animation-delay:-20s;">&lt;html&gt;</span>
+      <span class="float-icon" style="top:60%;left:22%;color:#f0db4f;animation-delay:-14s;">=&gt; JS</span>
+      <span class="float-icon" style="top:30%;left:90%;color:#264de4;animation-delay:-7s;">CSS { }</span>
+
+    </div>
+
+    <div class="tagline">Welcome to Kyrix Tech</div>
+    <div id="greeting"></div>
+    <h1>Hi, I'm <span>Kyrix</span></h1>
+    <div id="typed"></div>
+
+    <div class="cta">
+      <a href="#work-projects" class="btn">View My Work</a>
+      <a href="#work-contact" class="btn alt">Let's Talk</a>
+      <a href="#work" class="btn ghost">Explore More →</a>
+    </div>
+
+    <div class="tap-hint">✦ Tap on your screen ✦</div>
+
+  </header>
+</div>
+
+<!-- WORK VIEW -->
+
+<div id="view-work" class="view">
+
+  <nav>
+    <a href="#home" class="logo">KYRIX TECH</a>
+
+    <div>
+      <a href="#work-services" class="navlink">Services</a>
+      <a href="#work-projects" class="navlink">Projects</a>
+      <a href="#work-contact" class="navlink">Contact</a>
+      <a href="#home" class="navlink">← Home</a>
+    </div>
+  </nav>
+
+  <div class="floaters" aria-hidden="true">
+
+    <span class="float-icon" style="top:9%;left:5%;color:#e34c26;animation-delay:-3s;">&lt;/&gt; HTML</span>
+    <span class="float-icon" style="top:45%;left:88%;color:#264de4;animation-delay:-5s;">✦ CSS</span>
+    <span class="float-icon" style="top:82%;left:7%;color:#f0db4f;animation-delay:-8s;">JS { }</span>
+    <span class="float-icon" style="top:27%;left:91%;color:var(--neon);animation-delay:-3s;">&lt;div&gt;</span>
+    <span class="float-icon" style="top:67%;left:78%;color:#e34c26;animation-delay:-6s;">&lt;html&gt;</span>
+    <span class="float-icon" style="top:14%;left:63%;color:#f0db4f;animation-delay:-2s;">const JS</span>
+    <span class="float-icon" style="top:90%;left:48%;color:#264de4;animation-delay:-11s;">.css</span>
+
+    <span class="float-icon" style="top:20%;left:18%;color:#e34c26;animation-delay:-9s;">&lt;/&gt;</span>
+    <span class="float-icon" style="top:38%;left:42%;color:#f0db4f;animation-delay:-15s;">let code</span>
+    <span class="float-icon" style="top:75%;left:35%;color:#264de4;animation-delay:-6s;">.style</span>
+    <span class="float-icon" style="top:55%;left:65%;color:var(--neon);animation-delay:-18s;">{ }</span>
+    <span class="float-icon" style="top:12%;left:85%;color:var(--neon2);animation-delay:-11s;">console.log()</span>
+    <span class="float-icon" style="top:92%;left:18%;color:#e34c26;animation-delay:-22s;">&lt;body&gt;</span>
+    <span class="float-icon" style="top:65%;left:90%;color:#f0db4f;animation-delay:-13s;">JavaScript</span>
+    <span class="float-icon" style="top:30%;left:55%;color:#264de4;animation-delay:-19s;">CSS</span>
+
+  </div>
+
+  <section id="services">
+    <h2>Services</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="icon">🖥️</div>
+        <h3>Website Building</h3>
+        <p>Custom, responsive websites built from scratch and tailored to your brand.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🐞</div>
+        <h3>Debugging</h3>
+        <p>Fast, clean fixes for broken sites, scripts, and tricky bugs.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🛒</div>
+        <h3>E-commerce Sites</h3>
+        <p>Online stores with smooth checkout flows built to convert.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🏢</div>
+        <h3>Business Websites</h3>
+        <p>Professional sites that make your business look credible online.</p>
+      </div>
+
+      <!-- NEW SERVICE 5 -->
+
+      <div class="card">
+        <div class="icon">👨‍💻</div>
+        <h3>Portfolio Websites</h3>
+        <p>Personal portfolio websites that showcase your skills, projects, and achievements professionally.</p>
+      </div>
+
+      <!-- NEW SERVICE 6 -->
+
+      <div class="card">
+        <div class="icon">📅</div>
+        <h3>Booking Websites</h3>
+        <p>Easy-to-use booking websites that help customers schedule appointments and reserve services online.</p>
+      </div>
+
+      <!-- NEW SERVICE 7 -->
+
+      <div class="card">
+        <div class="icon">⚙️</div>
+        <h3>Website Management</h3>
+        <p>Ongoing website updates, maintenance, improvements, and technical support to keep your site running smoothly.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>My Projects</h2>
+
+    <div class="grid">
+
+      <a class="proj" href="https://odinakakosisochukwu05-ui.github.io/dinox/" target="_blank" rel="noopener">
+        <div class="thumb">🦖</div>
+        <div class="info">
+          <h3>DINOREX</h3>
+          <p>A prehistoric endless-runner web game — jump over obstacles and beat the high score.</p>
+          <span class="tag">Web Game</span><br>
+          <span class="visit">Play the game →</span>
+        </div>
+      </a>
+
+      <a class="proj" href="https://odinakakosisochukwu05-ui.github.io/bettymore/" target="_blank" rel="noopener">
+        <div class="thumb">🚜</div>
+        <div class="info">
+          <h3>Bettymore Global</h3>
+          <p>Business website for a tractor & Lister generator spare parts supplier in Nnewi, Nigeria.</p>
+          <span class="tag">Business Website</span><br>
+          <span class="visit">Visit site →</span>
+        </div>
+      </a>
+
+      <a class="proj" href="https://odinakakosisochukwu05-ui.github.io/beauty-collection/" target="_blank" rel="noopener">
+        <div class="thumb">👗</div>
+        <div class="info">
+          <h3>Beauty Collections</h3>
+          <p>E-commerce fashion store featuring dresses, shoes and bags.</p>
+          <span class="tag">E-commerce</span><br>
+          <span class="visit">Shop the site →</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Get In Touch</h2>
+
+    <div class="contact-grid">
+
+      <a class="contact-card" href="tel:09061434248">
+        <span class="ic">📞</span>
+        <div>Call<br><small>0906 143 4248</small></div>
+      </a>
+
+      <a class="contact-card" href="https://wa.me/2349061434248" target="_blank" rel="noopener">
+        <span class="ic">💬</span>
+        <div>WhatsApp<br><small>Chat instantly</small></div>
+      </a>
+
+      <a class="contact-card" href="mailto:clintonclintonclinton7@gmail.com">
+        <span class="ic">✉️</span>
+        <div>Email<br><small>clintonclintonclinton7@gmail.com</small></div>
+      </a>
+
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> Kyrix Tech. All rights reserved.</footer>
+
+</div>
+
+<a id="wa-float" href="https://wa.me/2349061434248" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+<script>
+
+/* YEAR */
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+
+/* LOADER */
+
+window.addEventListener('load',() => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  },900);
+});
+
+
+/* GREETING */
+
+(function greet(){
+
+  const h = new Date().getHours();
+
+  const g = h < 12
+    ? "Good morning 👋"
+    : h < 18
+      ? "Good afternoon 👋"
+      : "Good evening 👋";
+
+  document.getElementById('greeting').textContent = g;
+
+})();
+
+
+/* TYPING EFFECT */
+
+const phrases = [
+  "I build websites that work.",
+  "I fix bugs others give up on.",
+  "I build e-commerce stores that sell.",
+  "I build business sites that convert."
+];
+
+let pI = 0;
+let cI = 0;
+let deleting = false;
+
+const typedEl = document.getElementById('typed');
+
+function typeLoop(){
+
+  const current = phrases[pI];
+
+  if(!deleting){
+
+    cI++;
+    typedEl.textContent = current.slice(0,cI);
+
+    if(cI === current.length){
+      deleting = true;
+      setTimeout(typeLoop,1400);
+      return;
+    }
+
+  }else{
+
+    cI--;
+    typedEl.textContent = current.slice(0,cI);
+
+    if(cI === 0){
+      deleting = false;
+      pI = (pI+1) % phrases.length;
+    }
+
+  }
+
+  setTimeout(typeLoop,deleting ? 40 : 70);
+
+}
+
+typeLoop();
+
+
+/* CURSOR GLOW */
+
+const glow = document.getElementById('cursor-glow');
+const isTouch = matchMedia('(pointer: coarse)').matches;
+
+if(isTouch){
+
+  glow.style.display = 'none';
+
+}else{
+
+  window.addEventListener('mousemove',e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+}
+
+
+/* BACKGROUND PARTICLES */
+
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+
+let w,h,particles;
+
+function resize(){
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+
+function initParticles(){
+
+  const count = Math.min(70,Math.floor(w/20));
+
+  particles = Array.from({length:count},() => ({
+    x:Math.random()*w,
+    y:Math.random()*h,
+    vx:(Math.random()-.5)*.4,
+    vy:(Math.random()-.5)*.4,
+    r:Math.random()*1.8+.5
+  }));
+
+}
+
+function animate(){
+
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle = 'rgba(0,245,255,0.5)';
+
+  particles.forEach(p => {
+
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if(p.x<0 || p.x>w) p.vx *= -1;
+    if(p.y<0 || p.y>h) p.vy *= -1;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+
+  });
+
+  requestAnimationFrame(animate);
+
+}
+
+resize();
+initParticles();
+animate();
+
+window.addEventListener('resize',() => {
+  resize();
+  initParticles();
+});
+
+
+/* ==========================================
+   SCATTER AND RETURN ANIMATION
+   ========================================== */
+
+const viewHome = document.getElementById('view-home');
+
+const shakeTargets = Array.from(document.querySelectorAll(
+  '#view-home .tagline, ' +
+  '#view-home #greeting, ' +
+  '#view-home h1, ' +
+  '#view-home #typed, ' +
+  '#view-home .cta, ' +
+  '#view-home .float-icon, ' +
+  '#view-home .tap-hint'
+));
+
+let scatterTimer = null;
+
+let activeScatterAnimations = [];
+
+let activeReturnAnimations = [];
+
+let currentSavedStyles = null;
+
+
+/* RESTORE ORIGINAL CSS ANIMATIONS */
+
+function restoreOriginalStyles(){
+
+  if(!currentSavedStyles) return;
+
+  activeScatterAnimations.forEach(animation => {
+    animation.cancel();
+  });
+
+  activeReturnAnimations.forEach(animation => {
+    animation.cancel();
+  });
+
+  activeScatterAnimations = [];
+  activeReturnAnimations = [];
+
+  currentSavedStyles.forEach(saved => {
+
+    const {el} = saved;
+
+    el.style.animation = saved.animation;
+    el.style.animationPlayState = saved.animationPlayState;
+    el.style.transform = saved.transform;
+    el.style.opacity = saved.opacity;
+    el.style.willChange = saved.willChange;
+
+  });
+
+  currentSavedStyles = null;
+
+}
+
+
+function randomBetween(min,max){
+  return Math.random() * (max-min) + min;
+}
+
+
+/* MAIN SCATTER FUNCTION */
+
+function scatterOnce(){
+
+  if(!viewHome.classList.contains('active')) return;
+
+  clearTimeout(scatterTimer);
+
+  restoreOriginalStyles();
+
+
+  /* SAVE ORIGINAL INLINE STYLES */
+
+  const savedStyles = shakeTargets.map(el => ({
+
+    el,
+
+    animation:el.style.animation,
+
+    animationPlayState:el.style.animationPlayState,
+
+    transform:el.style.transform,
+
+    opacity:el.style.opacity,
+
+    willChange:el.style.willChange
+
+  }));
+
+  currentSavedStyles = savedStyles;
+
+
+  /* PAUSE NORMAL CSS ANIMATIONS TEMPORARILY */
+
+  savedStyles.forEach(({el}) => {
+
+    el.style.animationPlayState = 'paused';
+
+    el.style.willChange = 'transform, opacity';
+
+  });
+
+
+  /* SCATTER ELEMENTS FOR THREE SECONDS */
+
+  savedStyles.forEach(({el}) => {
+
+    const x1 = randomBetween(-window.innerWidth*.42,window.innerWidth*.42);
+    const y1 = randomBetween(-window.innerHeight*.38,window.innerHeight*.38);
+
+    const x2 = randomBetween(-window.innerWidth*.48,window.innerWidth*.48);
+    const y2 = randomBetween(-window.innerHeight*.42,window.innerHeight*.42);
+
+    const x3 = randomBetween(-window.innerWidth*.35,window.innerWidth*.35);
+    const y3 = randomBetween(-window.innerHeight*.32,window.innerHeight*.32);
+
+
+    const keyframes = [
+
+      {
+        transform:'translate3d(0,0,0) rotate(0deg) scale(1)',
+        opacity:1
+      },
+
+      {
+        transform:`translate3d(${x1}px,${y1}px,0) rotate(${randomBetween(-35,35)}deg) scale(${randomBetween(.85,1.08)})`,
+        opacity:.9,
+        offset:.25
+      },
+
+      {
+        transform:`translate3d(${x2}px,${y2}px,0) rotate(${randomBetween(-55,55)}deg) scale(${randomBetween(.82,1.08)})`,
+        opacity:.78,
+        offset:.55
+      },
+
+      {
+        transform:`translate3d(${x3}px,${y3}px,0) rotate(${randomBetween(-30,30)}deg) scale(${randomBetween(.88,1.06)})`,
+        opacity:.9,
+        offset:.8
+      },
+
+      {
+        transform:`translate3d(${x1*.45}px,${y1*.45}px,0) rotate(${randomBetween(-20,20)}deg) scale(1)`,
+        opacity:1
+      }
+
+    ];
+
+
+    const animation = el.animate(keyframes,{
+
+      duration:3000,
+
+      iterations:1,
+
+      easing:'ease-in-out',
+
+      fill:'forwards'
+
+    });
+
+    activeScatterAnimations.push(animation);
+
+  });
+
+
+  /* WAIT THREE SECONDS */
+
+  scatterTimer = setTimeout(() => {
+
+    const scatteredStyles = savedStyles.map(({el}) => ({
+
+      transform:getComputedStyle(el).transform,
+
+      opacity:getComputedStyle(el).opacity
+
+    }));
+
+
+    /* CANCEL SCATTER ANIMATIONS */
+
+    activeScatterAnimations.forEach(animation => {
+      animation.cancel();
+    });
+
+    activeScatterAnimations = [];
+
+
+    /* RETURN ELEMENTS ONE AFTER ANOTHER */
+
+    savedStyles.forEach((saved,index) => {
+
+      const {el} = saved;
+
+      const currentTransform = scatteredStyles[index].transform;
+      const currentOpacity = scatteredStyles[index].opacity;
+
+      const returnAnimation = el.animate([
+
+        {
+          transform:currentTransform === 'none'
+            ? 'translate(0,0)'
+            : currentTransform,
+
+          opacity:currentOpacity
+
+        },
+
+        {
+          transform:saved.transform || 'none',
+
+          opacity:saved.opacity || '1'
+
+        }
+
+      ],{
+
+        duration:2200,
+
+        delay:index*380,
+
+        easing:'cubic-bezier(.22,.68,.25,1)',
+
+        fill:'forwards'
+
+      });
+
+      activeReturnAnimations.push(returnAnimation);
+
+
+      returnAnimation.onfinish = () => {
+
+        el.style.animation = saved.animation;
+
+        el.style.animationPlayState = saved.animationPlayState;
+
+        el.style.transform = saved.transform;
+
+        el.style.opacity = saved.opacity;
+
+        el.style.willChange = saved.willChange;
+
+        returnAnimation.cancel();
+
+        activeReturnAnimations = activeReturnAnimations.filter(
+          animation => animation !== returnAnimation
+        );
+
+        if(activeReturnAnimations.length === 0){
+
+          currentSavedStyles = null;
+
+        }
+
+      };
+
+    });
+
+  },3000);
+
+}
+
+
+/* TAP EMPTY AREA TO SCATTER */
+
+const homeHeader = document.querySelector('#view-home header');
+
+homeHeader.addEventListener('click',e => {
+
+  if(!viewHome.classList.contains('active')) return;
+
+  if(e.target.closest(
+    '.cta, .tagline, #greeting, h1, #typed, .float-icon, .tap-hint'
+  )) return;
+
+  scatterOnce();
+
+});
+
+
+/* ==========================================
+   PAGE ROUTING
+   ========================================== */
+
+const viewWork = document.getElementById('view-work');
+
+const obs = new IntersectionObserver(entries => {
+
+  entries.forEach(e => {
+
+    if(e.isIntersecting){
+      e.target.classList.add('show');
+    }
+
+  });
+
+},{threshold:.1});
+
+
+function route(){
+
+  const hash = location.hash.replace('#','') || 'home';
+
+  if(hash.startsWith('work')){
+
+    viewHome.classList.remove('active');
+    viewWork.classList.add('active');
+
+    document.querySelectorAll('#view-work section').forEach(s => {
+      obs.observe(s);
+    });
+
+    if(hash === 'work-services'){
+      document.getElementById('services').classList.add('show');
+    }
+
+    if(hash === 'work-projects'){
+      document.getElementById('projects').classList.add('show');
+    }
+
+    if(hash === 'work-contact'){
+      document.getElementById('contact').classList.add('show');
+    }
+
+    setTimeout(() => {
+
+      const target = hash === 'work'
+        ? null
+        : document.getElementById(hash.replace('work-',''));
+
+      if(target){
+
+        target.scrollIntoView({
+          behavior:'smooth',
+          block:'start'
+        });
+
+      }else{
+
+        window.scrollTo(0,0);
+
+      }
+
+    },30);
+
+  }else{
+
+    viewWork.classList.remove('active');
+    viewHome.classList.add('active');
+
+    window.scrollTo(0,0);
+
+  }
+
+}
+
+window.addEventListener('hashchange',route);
+
+route();
+
+</script>
+
+</body>
+</html>
